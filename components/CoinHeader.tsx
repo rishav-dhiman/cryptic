@@ -44,9 +44,7 @@ const CoinHeader = ({
       <h3>{name}</h3>
 
       <div className="info">
-        {image && (
-          <Image src={image} alt={name} width={77} height={77} />
-        )}
+        {image && <Image src={image} alt={name} width={77} height={77} />}
 
         <div className="price-row">
           <h1>{formatCurrency(livePrice)}</h1>

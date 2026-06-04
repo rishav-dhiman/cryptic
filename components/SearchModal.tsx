@@ -90,11 +90,7 @@ const SearchModal = () => {
 
   return (
     <div id="search-modal">
-      <button 
-        className="trigger" 
-        onClick={() => setIsOpen(true)}
-        type="button"
-      >
+      <button className="trigger" onClick={() => setIsOpen(true)} type="button">
         <Search size={16} className="text-purple-300" />
         <span>Search</span>
         <kbd className="kbd">Ctrl K</kbd>
@@ -103,7 +99,7 @@ const SearchModal = () => {
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4">
           {/* Backdrop Overlay */}
-          <div 
+          <div
             className="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"
             onClick={() => setIsOpen(false)}
           />
@@ -113,10 +109,10 @@ const SearchModal = () => {
             {/* Input Bar */}
             <div className="cmd-input flex items-center gap-3 border-b border-zinc-800/80 px-4 py-3 bg-zinc-900/30">
               <Search className="h-4.5 w-4.5 text-purple-400 shrink-0" />
-              <input 
+              <input
                 ref={inputRef}
-                type="text" 
-                placeholder="Search by name or symbol..." 
+                type="text"
+                placeholder="Search by name or symbol..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 outline-none border-none py-1 focus:ring-0"
@@ -133,11 +129,11 @@ const SearchModal = () => {
                   </div>
                   <div className="group mt-1.5 space-y-1">
                     {trendingCoins.map((coin) => (
-                      <SearchItem 
-                        key={coin.item.id} 
-                        coin={coin.item} 
-                        onSelect={handleSelect} 
-                        isActiveName={false} 
+                      <SearchItem
+                        key={coin.item.id}
+                        coin={coin.item}
+                        onSelect={handleSelect}
+                        isActiveName={false}
                       />
                     ))}
                   </div>
@@ -149,11 +145,11 @@ const SearchModal = () => {
                   </div>
                   <div className="group mt-1.5 space-y-1">
                     {results.map((coin) => (
-                      <SearchItem 
-                        key={coin.id} 
-                        coin={coin} 
-                        onSelect={handleSelect} 
-                        isActiveName={false} 
+                      <SearchItem
+                        key={coin.id}
+                        coin={coin}
+                        onSelect={handleSelect}
+                        isActiveName={false}
                       />
                     ))}
                   </div>
@@ -199,20 +195,11 @@ const SearchItem = ({ coin, onSelect }: SearchItemProps) => {
   const isUp = change !== null && change > 0;
 
   return (
-    <div 
-      className="search-item px-3 rounded-lg"
-      onClick={() => onSelect(coinId)}
-    >
+    <div className="search-item px-3 rounded-lg" onClick={() => onSelect(coinId)}>
       {/* Coin Info Column (Grid Span 2) */}
       <div className="coin-info">
         {logo && (
-          <Image 
-            src={logo} 
-            alt={name} 
-            width={36} 
-            height={36} 
-            className="rounded-full shrink-0" 
-          />
+          <Image src={logo} alt={name} width={36} height={36} className="rounded-full shrink-0" />
         )}
         <div className="font-mono min-w-0">
           <p className="text-xs font-bold text-white truncate leading-snug">{name}</p>
@@ -228,14 +215,12 @@ const SearchItem = ({ coin, onSelect }: SearchItemProps) => {
       {/* 24h Change Column */}
       <div className="coin-change justify-end font-mono">
         {change !== null ? (
-          <span className={`flex items-center gap-0.5 font-semibold text-xs ${isUp ? 'text-emerald-400' : 'text-rose-400'}`}>
+          <span
+            className={`flex items-center gap-0.5 font-semibold text-xs ${isUp ? 'text-emerald-400' : 'text-rose-400'}`}
+          >
             {isUp ? '+' : ''}
             {change.toFixed(2)}%
-            {isUp ? (
-              <TrendingUp width={12} height={12} />
-            ) : (
-              <TrendingDown width={12} height={12} />
-            )}
+            {isUp ? <TrendingUp width={12} height={12} /> : <TrendingDown width={12} height={12} />}
           </span>
         ) : (
           <span className="text-zinc-600">-</span>

@@ -25,7 +25,7 @@ const Page = async ({ params }: NextPageProps) => {
       }).catch((error) => {
         console.warn(`Failed to fetch OHLC data for ${id}, falling back to empty chart:`, error);
         return [];
-      })
+      }),
     ]);
 
     coinData = fetchedCoin;
@@ -35,9 +35,10 @@ const Page = async ({ params }: NextPageProps) => {
     throw error;
   }
 
-  const platform = coinData?.asset_platform_id && coinData?.detail_platforms
-    ? coinData.detail_platforms[coinData.asset_platform_id]
-    : null;
+  const platform =
+    coinData?.asset_platform_id && coinData?.detail_platforms
+      ? coinData.detail_platforms[coinData.asset_platform_id]
+      : null;
   const network = platform?.geckoterminal_url?.split('/')?.[3] || null;
   const contractAddress = platform?.contract_address || null;
 
@@ -50,7 +51,10 @@ const Page = async ({ params }: NextPageProps) => {
     },
     {
       label: 'Market Cap Rank',
-      value: coinData?.market_cap_rank !== undefined && coinData?.market_cap_rank !== null ? `# ${coinData.market_cap_rank}` : '-',
+      value:
+        coinData?.market_cap_rank !== undefined && coinData?.market_cap_rank !== null
+          ? `# ${coinData.market_cap_rank}`
+          : '-',
     },
     {
       label: 'Total Volume',

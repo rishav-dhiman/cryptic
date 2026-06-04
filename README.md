@@ -19,7 +19,7 @@ This project was built from the ground up as a **Major College Capstone Project*
 
 ## ✨ Introduction
 
-**Cryptic** is designed as a single-page interactive portal showing the real-time heartbeat of global financial digital assets. Using CoinGecko's REST endpoints paired with real-time WebSocket feeds, the application constructs live trade feeds, active orderbook structures, and interactive **TradingView Lightweight Candlestick Charts** directly in the browser. 
+**Cryptic** is designed as a single-page interactive portal showing the real-time heartbeat of global financial digital assets. Using CoinGecko's REST endpoints paired with real-time WebSocket feeds, the application constructs live trade feeds, active orderbook structures, and interactive **TradingView Lightweight Candlestick Charts** directly in the browser.
 
 Optimized with a highly responsive, modern dark-themed user interface, Cryptic ensures retail analysts can discover trending tokens, research advanced exchange pairings, and run smart fiat conversions seamlessly.
 
@@ -54,23 +54,28 @@ The system architecture leverages a decoupled modern full-stack approach optimiz
 ### Prerequisites
 
 Ensure you have the following packages installed:
+
 - [Node.js v20+](https://nodejs.org)
 - [npm](https://www.npmjs.com) or [pnpm](https://pnpm.io)
 - [Git](https://git-scm.com)
 
 ### 1. Clone the Codebase
+
 ```bash
 git clone https://github.com/rishav-dhiman/cryptic.git
 cd cryptic
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Setup Environment variables
+
 Create a `.env` file in the project root:
+
 ```env
 COINGECKO_BASE_URL=https://api.coingecko.com/api/v3
 COINGECKO_API_KEY=your_coingecko_api_key
@@ -79,9 +84,11 @@ NEXT_PUBLIC_COINGECKO_WEBSOCKET_URL=wss://feed.coingecko.com/
 ```
 
 ### 4. Boot Dev Server
+
 ```bash
 npm run dev
 ```
+
 Open `http://localhost:3000` to view the interface.
 
 ---
@@ -89,6 +96,7 @@ Open `http://localhost:3000` to view the interface.
 ## 📈 Real-Time Pipeline
 
 The dashboard maintains state sync across two active channels:
+
 1. **Polling Fallback (REST)**: Runs behind a custom Server Action cache mapping standard asset endpoints with dynamic Time-To-Live (TTL) strategies to protect API limits.
 2. **Push Stream (WebSockets)**: An active custom hook (`useCoinGeckoWebSocket`) handles network subscription protocols to push sub-second pricing mutations and trades directly to client screens.
 
@@ -97,6 +105,7 @@ The dashboard maintains state sync across two active channels:
 ## 🎓 Project Highlights
 
 As a major college project, Cryptic stands out in several computer science categories:
+
 - **State Optimization**: Avoids expensive re-renders on continuous high-frequency updates by isolation of real-time trade components.
 - **Resilient Fallbacks**: Employs robust server boundaries and safe fallback schemas to handle transient network interruptions or missing third-party API properties gracefully.
 - **Optimized Bundles**: Leverages Webpack build optimizations to ensure small client payloads and instantaneous load times.

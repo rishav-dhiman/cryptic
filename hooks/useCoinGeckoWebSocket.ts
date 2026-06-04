@@ -19,7 +19,9 @@ export const useCoinGeckoWebSocket = ({
   useEffect(() => {
     const wsUrl = process.env.NEXT_PUBLIC_COINGECKO_WEBSOCKET_URL;
     if (!wsUrl || (!wsUrl.startsWith('ws://') && !wsUrl.startsWith('wss://'))) {
-      console.warn('CoinGecko WebSocket URL is not configured or is invalid. Live updates will be disabled.');
+      console.warn(
+        'CoinGecko WebSocket URL is not configured or is invalid. Live updates will be disabled.',
+      );
       return;
     }
 

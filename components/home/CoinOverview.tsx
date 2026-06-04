@@ -41,8 +41,6 @@ const CoinOverview = async () => {
               </span>
             </div>
           </div>
-          
-
         </div>
 
         {/* Main Chart Card */}
@@ -50,7 +48,13 @@ const CoinOverview = async () => {
           <CandlestickChart data={coinOHLCData} coinId="bitcoin">
             <div className="flex items-center gap-3 pt-2">
               {coin?.image?.large && (
-                <Image src={coin.image.large} alt={coin.name} width={36} height={36} className="rounded-full" />
+                <Image
+                  src={coin.image.large}
+                  alt={coin.name}
+                  width={36}
+                  height={36}
+                  className="rounded-full"
+                />
               )}
               <div className="font-mono">
                 <p className="text-xs text-zinc-500 uppercase">{coin.symbol}/USD</p>

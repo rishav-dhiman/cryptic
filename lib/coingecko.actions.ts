@@ -41,7 +41,7 @@ export async function fetcher<T>(
 
   if (!API_KEY) {
     throw new Error(
-      'CoinGecko API key is missing. Please add COINGECKO_API_KEY to your .env file. You can register for a free Demo API Key at: https://www.coingecko.com/en/api'
+      'CoinGecko API key is missing. Please add COINGECKO_API_KEY to your .env file. You can register for a free Demo API Key at: https://www.coingecko.com/en/api',
     );
   }
 
@@ -93,7 +93,7 @@ export async function fetcher<T>(
   }
 
   const data = await response.json();
-  
+
   // Cache the result for subsequent calls
   setCachedData(url, data, revalidate);
 

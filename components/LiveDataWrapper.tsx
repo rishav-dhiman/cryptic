@@ -10,7 +10,12 @@ import CoinHeader from '@/components/CoinHeader';
 
 const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveDataProps) => {
   const [liveInterval, setLiveInterval] = useState<'1s' | '1m'>('1s');
-  const { trades: wsTrades, ohlcv, price, isConnected } = useCoinGeckoWebSocket({ coinId, poolId, liveInterval });
+  const {
+    trades: wsTrades,
+    ohlcv,
+    price,
+    isConnected,
+  } = useCoinGeckoWebSocket({ coinId, poolId, liveInterval });
   const [trades, setTrades] = useState<Trade[]>([]);
 
   const currentPrice = price?.usd ?? coin.market_data.current_price.usd;
@@ -99,7 +104,9 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
         livePriceChangePercentage24h={
           price?.change24h ?? coin?.market_data?.price_change_percentage_24h_in_currency?.usd ?? 0
         }
-        priceChangePercentage30d={coin?.market_data?.price_change_percentage_30d_in_currency?.usd ?? 0}
+        priceChangePercentage30d={
+          coin?.market_data?.price_change_percentage_30d_in_currency?.usd ?? 0
+        }
         priceChange24h={coin?.market_data?.price_change_24h_in_currency?.usd ?? 0}
       />
       <Separator className="divider" />
@@ -138,7 +145,7 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
           <DataTable
             columns={tradeColumns}
             data={trades}
-            rowKey={(trade, index) => trade.timestamp ? `${trade.timestamp}-${index}` : index}
+            rowKey={(trade, index) => (trade.timestamp ? `${trade.timestamp}-${index}` : index)}
             tableClassName="trades-table"
           />
         ) : (

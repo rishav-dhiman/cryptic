@@ -42,9 +42,7 @@ const Coins = async ({ searchParams }: NextPageProps) => {
       cellClassName: 'token-cell',
       cell: (coin) => (
         <div className="token-info">
-          {coin?.image && (
-            <Image src={coin.image} alt={coin.name} width={36} height={36} />
-          )}
+          {coin?.image && <Image src={coin.image} alt={coin.name} width={36} height={36} />}
           <p>
             {coin.name} ({coin.symbol.toUpperCase()})
           </p>
